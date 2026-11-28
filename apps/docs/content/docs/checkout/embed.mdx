@@ -1,0 +1,155 @@
+---
+title: Embedded checkout
+description: When a redirect doesn't fit. Render Strimz checkout inside your own page with the React SDK. Strimz still owns the wallet flow and the on-chain submission.
+---
+
+Hosted is the path most merchants take. Embedded is the answer when a redirect doesn't fit, usually because the checkout is one step inside a multi-step product flow that you don't want to break.
+
+With embedded, the checkout renders inside your page instead of on a separate one. Strimz still owns the wallet flow and the on-chain submission. You own the page around it.
+
+## When to actually pick embedded
+
+A few cases where it makes sense:
+
+You have a multi-step checkout and payment is one step in the middle. A redirect would drop the customer out of your flow and back in again.
+
+You have a specific UI requirement. Inline forms, side-panel checkouts, modal-based flows. That doesn't map onto a redirect. (Most "I want a different layout" cases actually want hosted with a slightly different framing; embedded is for when the layout genuinely can't redirect.)
+
+The embedded checkout is the hosted checkout in a frame, so the payer still sees the Strimz checkout UI and connects their wallet inside it.
+
+If none of those apply, stay on hosted. You'll ship faster and have less to maintain.
+
+## Install
+
+<Tabs items={["pnpm", "npm", "yarn"]}>
+  <Tab value="pnpm">
+
+```bash
+pnpm add @strimz/sdk @strimz/sdk-react
+```
+
+  </Tab>
+  <Tab value="npm">
+
+```bash
+npm install @strimz/sdk @strimz/sdk-react
+```
+
+  </Tab>
+  <Tab value="yarn">
+
+```bash
+yarn add @strimz/sdk @strimz/sdk-react
+```
+
+  </Tab>
+</Tabs>
+
+The two packages: `@strimz/sdk` gives your server `StrimzClient`, which takes your secret key and must never run in the browser. `@strimz/sdk-react` is the browser layer: a provider, hooks, and components that use a publishable key. It has no TanStack Query dependency.
+
+## Server-side: create the session
+
+Same as hosted. The session doesn't care where the payer is going to sign.
+
+```ts title="app/api/checkout/route.ts"
+import { StrimzClient } from '@strimz/sdk'
+
+const strimz = new StrimzClient({ apiKey: process.env.STRIMZ_API_KEY! })
+
+export async function POST() {
+  const session = await strimz.paymentSessions.create({
+    amount: '10000000',
+    currency: 'USDC',
+    description: 'Pro plan, monthly',
+  })
+
+  // Return the session id, not the checkoutUrl, we're handling the UI ourselves.
+  return Response.json({ sessionId: session.id })
+}
+```
+
+## Client-side: mount the provider
+
+`StrimzProvider` carries the publishable key. It is the only key the browser ever sees.
+
+```tsx title="app/providers.tsx"
+'use client'
+
+import { StrimzProvider } from '@strimz/sdk-react'
+
+export function Providers({ children }: { children: React.ReactNode }) {
+  return (
+    <StrimzProvider publishableKey={process.env.NEXT_PUBLIC_STRIMZ_PUBLISHABLE_KEY!}>
+      {children}
+    </StrimzProvider>
+  )
+}
+```
+
+Render `<Providers>` around your app in your root layout. The publishable key is browser-safe. See [API keys](/docs/dashboard/api-keys) for what it can and can't authorize.
+
+## Client-side: embed the checkout
+
+`StrimzCheckoutEmbed` renders the Strimz checkout for a session inline, in an iframe on your page. The payer connects a wallet and signs inside the frame, so you don't wire a wallet stack yourself.
+
+```tsx title="components/checkout-panel.tsx"
+'use client'
+
+import { useRouter } from 'next/navigation'
+import { StrimzCheckoutEmbed, useStrimzSession } from '@strimz/sdk-react'
+
+export function CheckoutPanel({ sessionId }: { sessionId: string }) {
+  const router = useRouter()
+  const { session, error } = useStrimzSession(sessionId)
+
+  if (session?.status === 'confirmed') return <p>Paid. Thank you.</p>
+  if (error) return <p>Could not load the payment: {error.message}</p>
+
+  return (
+    <StrimzCheckoutEmbed
+      sessionId={sessionId}
+      height={640}
+      onSuccess={(txHash) => router.push(`/thanks?tx=${txHash ?? ''}`)}
+      onCancel={() => router.push('/cart')}
+    />
+  )
+}
+```
+
+The embedded checkout never navigates, and it ignores the session's `successUrl` and `cancelUrl`. When the payer finishes, it tells your page: `onSuccess` gets the transaction hash, `onCancel` fires when they press Cancel, and `onError` gets a `StrimzCheckoutError` whose `code` is `load_failed`, `merchant_not_ready` or `payment_reverted`. A failure the payer can retry, such as a rejected signature, stays inside the frame. These callbacks need `@strimz/sdk-react` 0.3.0 or later.
+
+The embedded checkout follows the payer's system light or dark preference and has no theme toggle of its own. To match your page, pass `theme="light"` or `theme="dark"`:
+
+```tsx
+<StrimzCheckoutEmbed sessionId={sessionId} height={640} theme="dark" />
+```
+
+`useStrimzSession` reads the session with the publishable key and polls until it reaches a terminal state (`confirmed`, `failed`, `expired`, or `cancelled`), so the panel switches to its success state on its own.
+
+If you'd rather open the checkout in a popup from your own button, use `<StrimzPayButton sessionId={sessionId} />` or the `useStrimzCheckout()` hook, which returns `{ open(sessionId), close(), status }`.
+
+## What you still own
+
+The surrounding UI. Where the checkout sits, what the page says around it, and what you show before and after payment.
+
+The success UI. `useStrimzSession` gives you the session and its status; what you do with it is up to you. Most merchants show a confirmation screen and link to their next step.
+
+Fulfilment. Grant access or ship the order from your [webhook handler](/docs/guides/webhooks), not from the browser. The browser can be closed or tampered with; the signed webhook can't.
+
+## What Strimz still owns
+
+The wallet flow. Wallet connect, the typed-data prompts, and the chain switch all happen inside the checkout.
+
+The on-chain submission. We pay the gas. We broadcast.
+
+The confirmation. We watch for the payment on chain and update the session.
+
+The webhook. Once the payment confirms, we fire `payment.completed` to whatever endpoints you've subscribed.
+
+The state machine. The session statuses are driven entirely by Strimz's backend; the React SDK reads them but doesn't write them.
+
+## Subscriptions, briefly
+
+For recurring billing, use `<StrimzSubscribeButton planId />` or `<StrimzSubscriptionEmbed planId />`. They open the hosted plan checkout (`/sub/<planId>`) and report `onSuccess({ subscriptionId, txHash })`. See [Subscription plans in the React SDK](/docs/sdks/react#subscription-plans).
+
+See [`@strimz/sdk-react`](/docs/sdks/react) for the full component and hook surface.

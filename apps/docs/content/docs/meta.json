@@ -1,0 +1,27 @@
+{
+  "title": "Strimz Docs",
+  "pages": [
+    "index",
+    "---Get started---",
+    "getting-started",
+    "quickstart",
+    "authentication",
+    "testing",
+    "---Concepts---",
+    "concepts",
+    "checkout",
+    "subscriptions",
+    "---Using the dashboard---",
+    "dashboard",
+    "---Reference---",
+    "sdks",
+    "api-reference",
+    "api",
+    "webhooks",
+    "errors",
+    "glossary",
+    "---Patterns---",
+    "guides",
+    "recipes"
+  ]
+}

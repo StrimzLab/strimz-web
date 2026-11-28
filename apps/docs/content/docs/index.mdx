@@ -1,0 +1,169 @@
+---
+title: Welcome to Strimz
+description: B2B subscription billing on stablecoins. Settled in USDC on Arc.
+---
+
+Strimz is a billing layer for businesses that accept stablecoin
+payments. One API covers one-time charges, recurring subscriptions,
+and refunds. Everything settles
+on Arc, where USDC is also the gas token, so customers never
+have to top up a wallet to send a payment.
+
+Method names follow the verb-noun shape you'd expect:
+`paymentSessions.create`, `subscriptions.cancel`, `refunds.create`.
+Webhooks carry a `t=…,v1=…` header signed with HMAC-SHA256. The full
+endpoint list lives at [/docs/api/overview](/docs/api/overview).
+
+The piece worth knowing about up front is the on-chain behaviour. The
+contract enforces idempotency itself, which means a retried charge
+cannot become a double charge. Arc finalises a block in under a
+second, so a payment is settled for good by the time your webhook
+fires.
+
+<Callout title="Test first, then go live" type="info">
+  All examples in these docs assume Arc, Circle's stablecoin-native L1 where USDC is the gas token.
+  Build in test mode on Arc testnet with free test USDC, then swap to live keys for real payments.
+  See [Test mode and live mode](/docs/testing).
+</Callout>
+
+## Get started in 5 minutes
+
+<BookDemo />
+
+<Cards>
+  <Card
+    title="Quickstart"
+    href="/docs/quickstart"
+    description="Sign up, get an API key, send your first test payment, and wire a webhook. Start to finish."
+  />
+  <Card
+    title="Authentication"
+    href="/docs/authentication"
+    description="Privy for the dashboard, API keys for the SDK, with scopes you control."
+  />
+  <Card
+    title="Test mode and live mode"
+    href="/docs/testing"
+    description="Free test USDC from the faucet, test keys, and going live with a key swap."
+  />
+  <Card
+    title="Modes of failure"
+    href="/docs/concepts/modes-of-failure"
+    description="What can go wrong, what you'll see when it does, and what Strimz handles for you automatically."
+  />
+</Cards>
+
+## Build by use case
+
+<Cards>
+  <Card
+    title="Accept a one-shot payment"
+    href="/docs/guides/accept-payment"
+    description="Hosted checkout for a single charge. Five minutes from `createSession` to fulfilled order."
+  />
+  <Card
+    title="Build a subscription"
+    href="/docs/guides/subscriptions"
+    description="Recurring revenue with one customer signature. Strimz charges each period, and the contract refuses a double charge."
+  />
+  <Card
+    title="Process a refund"
+    href="/docs/guides/refunds"
+    description="Server-side intent + wallet-signed transfer. Strimz tracks the on-chain status for you."
+  />
+  <Card
+    title="Verify a webhook"
+    href="/docs/guides/webhooks"
+    description="HMAC-SHA256 with replay protection. Six lines of code on your end."
+  />
+  <Card
+    title="Cross-chain (coming)"
+    href="/docs/guides/cross-chain"
+    description="Paying from other chains is coming. Today customers pay on Arc."
+  />
+  <Card
+    title="The AutoPay Agent"
+    href="/docs/guides/agent"
+    description="Recovery emails and cashflow digests on every plan; anomaly alerts from Starter."
+  />
+</Cards>
+
+## Reference
+
+<Cards>
+  <Card
+    title="API reference"
+    href="/docs/api/overview"
+    description="Every endpoint, every parameter. The OpenAPI schema is served at `/openapi.json`."
+  />
+  <Card
+    title="Server SDK"
+    href="/docs/sdks/server"
+    description="`@strimz/sdk` for Node 18+ and Bun. Type-safe, idempotent retries, Zod-validated payloads."
+  />
+  <Card
+    title="React SDK"
+    href="/docs/sdks/react"
+    description="`@strimz/sdk-react` for embedded checkout. `<StrimzPayButton/>`, hooks, browser-safe."
+  />
+  <Card
+    title="Errors"
+    href="/docs/errors"
+    description="Every error code Strimz returns, what causes it, and what to do about it."
+  />
+  <Card
+    title="Concepts"
+    href="/docs/concepts/overview"
+    description="What happens between creating a payment and the money landing in your wallet."
+  />
+</Cards>
+
+## What's in the box
+
+A short tour of what you get out of the box.
+
+<Cards>
+  <Card
+    title="Hosted checkout"
+    description="Branded one-shot and subscription checkout pages. No client UI to maintain."
+  />
+  <Card
+    title="Sign-in"
+    description="Google, an email code or a passkey. Embedded Arc wallets, created for you."
+  />
+  <Card
+    title="Webhook delivery"
+    description="Signed, retried with exponential backoff, replay-protected, auto-disabled after persistent failure."
+  />
+  <Card
+    title="Refund pipeline"
+    description="Wallet-signing instructions returned in the create response. Strimz confirms it on chain."
+  />
+  <Card
+    title="Analytics"
+    description="MRR, churn, conversion, LTV and a 90-day forecast, from your own payments."
+  />
+  <Card title="AutoPay Agent" description="Recovery emails, cashflow digest, anomaly detection." />
+  <Card
+    title="Dashboard + storefront"
+    description="Hosted merchant dashboard and a no-code storefront builder so you can sell without an e-commerce stack."
+  />
+  <Card
+    title="OpenAPI"
+    description="Machine-readable schema. Generate clients in any language: Postman, Insomnia, or your own codegen."
+  />
+</Cards>
+
+## A note on tone
+
+These docs assume you know what an HTTP request looks like, so they
+skip the lecture on JSON. They try to get to the curl command
+quickly. If a section is too long or too short, that's worth fixing.
+
+If something is wrong, unclear, or out of date, email
+**support@strimz.finance**.
+
+<Callout title="Need help fast?" type="info">
+  Email **support@strimz.finance**. Starter, Growth and Enterprise merchants get priority email
+  support. Send security disclosures to the same address.
+</Callout>

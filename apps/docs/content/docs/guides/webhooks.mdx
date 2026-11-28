@@ -1,0 +1,128 @@
+---
+title: Verifying webhooks
+description: HMAC-SHA256 with replay protection. Six lines on your end.
+---
+
+Every webhook Strimz sends is signed. You verify the signature on receipt, reject anything that doesn't match, and your endpoint is safe even if the public URL leaks.
+
+## The header
+
+```http
+Strimz-Signature: t=1714003200,v1=ddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef
+```
+
+`t` is the Unix timestamp at signing time. `v1` is the lowercase hex of `hmac_sha256(secret, "${t}.${rawBody}")`.
+
+We sign the raw body, byte-for-byte, before any framework parses it. If your framework re-serialises JSON in a slightly different shape (whitespace, key order), the signature won't match. Capture the raw body before parsing.
+
+## The receiver
+
+The reference implementation lives in `@strimz/sdk`. Its signature is
+`verifyWebhookSignature(payload, signatureHeader, secret, options?)`,
+where `payload` is the raw body as a string. It is async and resolves to
+`{ valid: true }` or `{ valid: false, reason }`. Always `await` it and
+check `result.valid`. An unawaited call returns a Promise, which is
+always truthy, so a check like `if (!ok)` would accept every request.
+
+```ts title="receiver.ts"
+import express from 'express'
+import { verifyWebhookSignature } from '@strimz/sdk'
+
+const app = express()
+
+app.post('/webhooks/strimz', express.raw({ type: 'application/json' }), async (req, res) => {
+  const payload = req.body.toString('utf8')
+  const result = await verifyWebhookSignature(
+    payload,
+    req.get('strimz-signature') ?? '',
+    process.env.STRIMZ_WEBHOOK_SECRET!,
+  )
+  if (!result.valid) return res.status(401).end()
+
+  const event = JSON.parse(payload)
+  // ... handle event ...
+  res.status(200).end()
+})
+```
+
+If you're not using Node, here's the algorithm to translate:
+
+```python
+# Python
+import hmac, hashlib, time
+
+def verify_strimz_signature(secret: str, body: bytes, header: str, tolerance_s=300) -> bool:
+    parts = dict(p.split('=', 1) for p in header.split(','))
+    t = int(parts['t'])
+    if abs(time.time() - t) > tolerance_s:
+        return False
+    expected = hmac.new(
+        secret.encode(),
+        f'{t}.{body.decode()}'.encode(),
+        hashlib.sha256,
+    ).hexdigest()
+    return hmac.compare_digest(expected, parts['v1'])
+```
+
+```go
+// Go
+import "crypto/hmac"
+import "crypto/sha256"
+import "encoding/hex"
+
+func verifyStrimz(secret string, body []byte, header string) bool {
+    parts := strings.Split(header, ",")
+    var t int64; var got string
+    for _, p := range parts {
+        kv := strings.SplitN(p, "=", 2)
+        if kv[0] == "t" { t, _ = strconv.ParseInt(kv[1], 10, 64) }
+        if kv[0] == "v1" { got = kv[1] }
+    }
+    if math.Abs(float64(time.Now().Unix()-t)) > 300 { return false }
+    mac := hmac.New(sha256.New, []byte(secret))
+    fmt.Fprintf(mac, "%d.%s", t, body)
+    expected := hex.EncodeToString(mac.Sum(nil))
+    return hmac.Equal([]byte(expected), []byte(got))
+}
+```
+
+## Replay protection
+
+The `t` timestamp is your defence against an attacker capturing a real webhook and re-sending it later. Reject anything where `|now - t| > 300s`. We use 5 minutes because clocks drift, but it's tight enough that captured payloads can't sit in someone's logs for an hour and then be replayed.
+
+## Idempotency on your end
+
+Strimz uses at-least-once delivery. A flaky transport can cause us to retry a delivery you've already processed. Every delivery has a unique `X-Strimz-Delivery-Id` header. Persist it; if you've already seen this ID, skip the work and return `200`.
+
+```ts
+const deliveryId = req.headers['x-strimz-delivery-id'] as string
+const seen = await db.webhookSeen.findUnique({ where: { id: deliveryId } })
+if (seen) return res.status(200).end()
+await db.webhookSeen.create({ data: { id: deliveryId } })
+// ... handle event ...
+```
+
+## Rotating the secret
+
+In the dashboard, **Webhooks** → endpoint → **Rotate secret**. You'll get a new secret immediately. The old one stops working _the same instant_. There's no overlap window. To roll without downtime:
+
+1. Update your env to accept either the old or new secret.
+2. Rotate in the dashboard.
+3. Wait until you've seen one delivery succeed with the new secret.
+4. Remove the old secret from your env.
+
+We log every delivery's signature attempts in your dashboard so you can see the cutover happen in real time.
+
+## How Strimz stores your secret
+
+You see the signing secret exactly once: in the response to the
+create-endpoint call (and the same again if you rotate). Strimz
+stores it encrypted and never keeps it as plaintext at rest. Strimz
+cannot show it to you again, so store it in your own secret manager
+straight away. If you lose it, rotate it.
+
+## Why HMAC and not RSA / ed25519
+
+HMAC-SHA256 is symmetric, which means there's no public-key infrastructure for you to manage. One shared secret per endpoint, rotatable on demand. That tradeoff matches how most teams already build webhook receivers.
+
+If you want asymmetric signing, so that leaking the endpoint's secret can't compromise the signing key itself, email support@strimz.finance. We'd consider it for the Enterprise plan.

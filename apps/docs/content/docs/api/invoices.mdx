@@ -1,0 +1,83 @@
+---
+title: Invoices
+description: Invoices with line items, paid through hosted checkout.
+---
+
+## Create
+
+```http
+POST /v1/invoices
+{
+  "customerName": "Acme Inc.",
+  "customerEmail": "ap@acme.com",
+  "currency": "USDC",
+  "lineItems": [
+    { "description": "Hosting", "quantity": 1, "unitAmount": "50000000" },
+    { "description": "Support", "quantity": 2, "unitAmount": "10000000" }
+  ],
+  "note": "Net 14",
+  "dueInDays": 14
+}
+```
+
+Returns:
+
+```json
+{
+  "id": "cmq4wmx7q000aje6l9h4r1spe",
+  "number": "2026-0001",
+  "subtotal": "70000000",
+  "total": "70000000",
+  "currency": "USDC",
+  "status": "draft",
+  "sessionId": "cmq4wmx9t000bje6l0d6g3kfu",
+  "dueAt": "2026-05-13T...",
+  "lineItems": [...],
+  ...
+}
+```
+
+## Send
+
+```http
+POST /v1/invoices/{id}/send
+```
+
+Emails the customer a link to the hosted checkout for the backing session. Requires `customerEmail` to be set; returns 403 otherwise. A voided invoice can't be sent.
+
+## Void
+
+```http
+POST /v1/invoices/{id}/void
+```
+
+Cannot void a paid invoice. Issue a refund instead. Voiding cancels the backing payment session.
+
+## Read
+
+```http
+GET  /v1/invoices/{id}
+GET  /v1/invoices?status=overdue
+```
+
+The list also takes `customerId`. It returns invoices whose payment session belongs to that customer, so an invoice nobody has opened yet won't match. `from` and `to` limit it to invoices created in a range. See [List filters](/docs/api/overview#list-filters).
+
+## Lifecycle
+
+```
+draft  →  sent  →  paid
+              ↘
+               overdue  →  void
+```
+
+Strimz checks every hour and flips `sent` invoices past `dueAt` to `overdue` and fires `invoice.overdue`. An overdue invoice can still be paid: its checkout link stays open for a year after `dueAt`. Any invoice that isn't paid can be voided.
+
+## Webhook events
+
+| Event             | Fires when                    |
+| ----------------- | ----------------------------- |
+| `invoice.created` | A new invoice was created     |
+| `invoice.paid`    | The backing session confirmed |
+| `invoice.overdue` | dueAt passed without payment  |
+
+Sending an invoice doesn't fire a webhook.

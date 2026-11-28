@@ -1,0 +1,14 @@
+{
+  "title": "Concepts",
+  "pages": [
+    "overview",
+    "resources",
+    "fees",
+    "idempotency",
+    "meta-tx-flow",
+    "modes-of-failure",
+    "on-chain-architecture",
+    "safety-nets",
+    "compliance"
+  ]
+}
