@@ -47,6 +47,47 @@ app.post('/webhooks/strimz', express.raw({ type: 'application/json' }), async (r
 
 If you're not using Node, here's the algorithm to translate:
 
+```php
+<?php
+// Plain PHP. In Laravel, use $request->getContent() and $request->header('Strimz-Signature').
+
+function is_from_strimz(string $secret, string $rawBody, string $signatureHeader): bool
+{
+    $parts = [];
+    foreach (explode(',', $signatureHeader) as $part) {
+        [$key, $value] = array_pad(explode('=', $part, 2), 2, '');
+        $parts[$key] = $value;
+    }
+    $t = $parts['t'] ?? '';
+    if (!ctype_digit($t) || !isset($parts['v1'])) {
+        return false;
+    }
+    if (abs(time() - (int) $t) > 300) {
+        return false;
+    }
+    $expected = hash_hmac('sha256', $t . '.' . $rawBody, $secret);
+    return hash_equals($expected, $parts['v1']);
+}
+
+$secret = getenv('STRIMZ_WEBHOOK_SECRET');
+if ($secret === false || $secret === '') {
+    // Answer 500 so Strimz retries; an uncaught exception can still answer 200.
+    error_log('STRIMZ_WEBHOOK_SECRET is not set');
+    http_response_code(500);
+    exit;
+}
+// The signature covers the body exactly as sent, so read it before json_decode.
+$rawBody = file_get_contents('php://input');
+$signature = $_SERVER['HTTP_STRIMZ_SIGNATURE'] ?? '';
+if (!is_from_strimz($secret, $rawBody, $signature)) {
+    http_response_code(401);
+    exit;
+}
+$event = json_decode($rawBody, true);
+// Verified: handle $event here.
+http_response_code(200);
+```
+
 ```python
 # Python
 import hmac, hashlib, time
@@ -66,23 +107,84 @@ def verify_strimz_signature(secret: str, body: bytes, header: str, tolerance_s=3
 
 ```go
 // Go
-import "crypto/hmac"
-import "crypto/sha256"
-import "encoding/hex"
+import (
+    "crypto/hmac"
+    "crypto/sha256"
+    "encoding/hex"
+    "fmt"
+    "strconv"
+    "strings"
+    "time"
+)
 
 func verifyStrimz(secret string, body []byte, header string) bool {
-    parts := strings.Split(header, ",")
-    var t int64; var got string
-    for _, p := range parts {
+    var t int64
+    var got string
+    for _, p := range strings.Split(header, ",") {
         kv := strings.SplitN(p, "=", 2)
+        if len(kv) != 2 { return false }
         if kv[0] == "t" { t, _ = strconv.ParseInt(kv[1], 10, 64) }
         if kv[0] == "v1" { got = kv[1] }
     }
-    if math.Abs(float64(time.Now().Unix()-t)) > 300 { return false }
+    if d := time.Now().Unix() - t; d > 300 || d < -300 { return false }
     mac := hmac.New(sha256.New, []byte(secret))
     fmt.Fprintf(mac, "%d.%s", t, body)
     expected := hex.EncodeToString(mac.Sum(nil))
     return hmac.Equal([]byte(expected), []byte(got))
+}
+```
+
+```rust
+// Rust (axum)
+// Cargo.toml: axum = "0.8", hex = "0.4", hmac = "0.12", sha2 = "0.10"
+// Route it with .route("/webhooks/strimz", post(strimz_webhook))
+use std::time::{SystemTime, UNIX_EPOCH};
+
+use axum::{
+    body::Bytes,
+    http::{HeaderMap, StatusCode},
+};
+use hmac::{Hmac, Mac};
+use sha2::Sha256;
+
+// Take the body as Bytes: the signature covers it exactly as sent.
+async fn strimz_webhook(headers: HeaderMap, body: Bytes) -> StatusCode {
+    let secret = std::env::var("STRIMZ_WEBHOOK_SECRET").expect("STRIMZ_WEBHOOK_SECRET is not set");
+    let signature = headers
+        .get("strimz-signature")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or_default();
+    if !is_from_strimz(&secret, &body, signature) {
+        return StatusCode::UNAUTHORIZED;
+    }
+    // Verified: parse the JSON in `body` and handle the event.
+    StatusCode::OK
+}
+
+fn is_from_strimz(secret: &str, raw_body: &[u8], signature_header: &str) -> bool {
+    let (mut t, mut v1) = (None, None);
+    for part in signature_header.split(',') {
+        match part.split_once('=') {
+            Some(("t", v)) => t = v.parse::<i64>().ok(),
+            Some(("v1", v)) => v1 = hex::decode(v).ok(),
+            _ => {}
+        }
+    }
+    let (Some(t), Some(v1)) = (t, v1) else {
+        return false;
+    };
+    let now = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map_or(0, |d| d.as_secs() as i64);
+    if (now - t).abs() > 300 {
+        return false;
+    }
+    let Ok(mut mac) = Hmac::<Sha256>::new_from_slice(secret.as_bytes()) else {
+        return false;
+    };
+    mac.update(format!("{t}.").as_bytes());
+    mac.update(raw_body);
+    mac.verify_slice(&v1).is_ok()
 }
 ```
 
@@ -92,7 +194,9 @@ The `t` timestamp is your defence against an attacker capturing a real webhook a
 
 ## Idempotency on your end
 
-Strimz uses at-least-once delivery. A flaky transport can cause us to retry a delivery you've already processed. Every delivery has a unique `X-Strimz-Delivery-Id` header. Persist it; if you've already seen this ID, skip the work and return `200`.
+Strimz uses at-least-once delivery. A flaky transport can cause us to retry a delivery you've already processed. Every delivery has a unique `X-Strimz-Delivery-Id` header (`WEBHOOK_DELIVERY_ID_HEADER` in `@strimz/sdk`). Persist it; if you've already seen this ID, skip the work and return `200`.
+
+To check your setup without a real payment, use **Send test event** on the endpoint's page in the dashboard. Test events carry `"test": true`, so skip fulfilment for them.
 
 ```ts
 const deliveryId = req.headers['x-strimz-delivery-id'] as string

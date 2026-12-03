@@ -147,6 +147,11 @@ submission.
   against the latest block. A call that would revert is refused with
   `400 relay_simulation_failed`; `error.details.revert` names the
   revert.
+- Both `POST` routes take an optional `payerEmail`, the email the payer entered for
+  this payment or subscription. The receipt and refund notice for that payment, or
+  every email for that subscription, go there instead of the customer's first email.
+  Strimz saves it only after the call passes simulation, and the payment session's
+  `payerEmail` then shows it. A value that isn't an email is `400 invalid_request`.
 - The EIP-3009 `nonce` must be
   `checkoutPaymentNonce(sessionId)` from `@strimz/shared-crypto`,
   otherwise the request is refused with `400 auth_nonce_mismatch`.

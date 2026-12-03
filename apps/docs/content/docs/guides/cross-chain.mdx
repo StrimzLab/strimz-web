@@ -1,30 +1,63 @@
 ---
-title: Accept payments from any USDC chain
-description: Coming. Paying from other chains through Circle's CCTP V2. Today customers pay on Arc.
+title: Customers paying from another network
+description: Customers can pay with USDC they hold on Ethereum, Base, Arbitrum or OP Mainnet. You receive the full price as usual.
 ---
 
-<Callout type="warn" title="Coming, not live">
-  Cross-chain payments are coming. Today customers pay on Arc only, and checkout has no source-chain
-  picker. Keep your customers on Arc for now.
-</Callout>
+Some customers keep their USDC on a network other than the one Strimz settles on. Checkout lets them pay from where their USDC already is. There's nothing to switch on: every merchant gets it.
 
-Strimz settles on Arc, where USDC is the native gas token. Some customers
-hold their USDC on another chain. The plan is to let them pay from that
-chain with Circle's [CCTP V2](https://developers.circle.com/stablecoins/cctp-getting-started),
-so they don't have to bridge first.
+## What the customer sees
 
-## What exists today
+1. On the checkout page they choose **Pay from another network**.
+2. Checkout shows each network where they hold enough USDC for the payment.
+3. They pick one and review:
+   - what leaves their wallet on that network (the price plus Circle's transfer fee);
+   - the small network fee, paid in that network's own token (for example ETH on Base);
+   - that you receive exactly the price;
+   - roughly how long it takes.
+4. They sign the payment, then confirm the transfer in their wallet.
+5. Checkout shows each step. Once the transfer is sent, they can close the page; the payment finishes by itself and they get the usual email receipt.
 
-Only part of the Arc side is built. Nothing in checkout starts a
-cross-chain payment yet.
+Most transfers arrive in under a minute.
 
-## What's coming
+## Supported networks
 
-1. The customer picks their source chain in checkout.
-2. They sign a `depositForBurn` on that chain, which burns USDC.
-3. Strimz waits for Circle's attestation.
-4. Strimz calls `MessageTransmitter.receiveMessage(message, attestation)`
-   on Arc and the USDC lands in your wallet.
+| Network    | Typical time |
+| ---------- | ------------ |
+| Ethereum   | ~20 seconds  |
+| Base       | ~10 seconds  |
+| Arbitrum   | ~10 seconds  |
+| OP Mainnet | ~10 seconds  |
 
-This page will describe the supported chains, dashboard view and failure
-handling once the feature ships.
+USDC only. One-time payment links, store purchases and subscription sign-ups support it.
+
+## Subscriptions
+
+A customer signing up to a USDC plan can send the first charge from another network the same way. They approve the subscription as usual, then confirm the transfer. Once it arrives, the subscription starts and the first charge is paid.
+
+- **Renewals** are charged from the customer's USDC balance on Strimz's network, like any other subscription. Checkout tells them this before they sign up, and the usual renewal reminders still go out.
+- **Plans with a free trial** have no first charge, so the customer signs up directly.
+- **If the customer subscribes another way while the transfer is on its way,** nothing extra is charged. The USDC stays in their own wallet.
+
+## What you receive
+
+Exactly the price you set, with the usual Strimz fee, the same as any other payment. The transfer fee is the customer's and is shown to them before they pay.
+
+## Seeing where a payment came from
+
+- **Dashboard:** a payment's detail page shows **Paid from** with the network and a link to the transfer. A subscription's page shows **First charge paid from**.
+- **API and webhooks:** the payment session carries `sourceChain` (for example `"base"`) and `bridgeTxHash`, the transfer on that network. A payment made directly has `sourceChain` `null` or `"arc"`. A subscription fetched from the API carries the same two fields for its first charge, `null` when it was paid directly.
+
+```json title="payment.completed (excerpt)"
+{
+  "sourceChain": "base",
+  "bridgeTxHash": "0x9f1c…"
+}
+```
+
+## If something goes wrong
+
+The customer's USDC is never lost, and they can't pay twice for one checkout.
+
+- **They decline in their wallet:** nothing is sent; they can try again or pick another network.
+- **The transfer arrives but can't complete the payment** (for example, the checkout was cancelled meanwhile): the USDC stays in the customer's own wallet, and checkout tells them what happened.
+- **Smart-contract wallets** (such as Safe) can't pay from another network yet. Checkout tells the customer to pay directly instead.

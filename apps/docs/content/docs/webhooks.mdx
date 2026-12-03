@@ -27,6 +27,7 @@ The reference implementation lives in [`@strimz/sdk` → `verifyWebhookSignature
 | `Strimz-Event-Id`      | `evt_…`, globally unique                          |
 | `Strimz-Event-Type`    | dotted name, e.g. `payment.completed`             |
 | `X-Strimz-Delivery-Id` | `whdl_…`, the same on every retry of one delivery |
+| `Strimz-Test`          | `1`, only on a test event sent from the dashboard |
 
 ## Events
 
@@ -50,6 +51,18 @@ The reference implementation lives in [`@strimz/sdk` → `verifyWebhookSignature
 | `invoice.overdue`               | Strimz finds the invoice past its due date (checked hourly)                | the invoice                             |
 
 The `agent.job_*` and `compliance.*` event types belong to features that are coming. They are not sent today.
+
+## Test events
+
+On an endpoint's page in the dashboard, pick an event type and click **Send test event**. Strimz sends a signed sample of that event to the endpoint once, whatever events it subscribes to, and shows the status code, response time and response body.
+
+A test event:
+
+- has `"test": true` in its body and a `Strimz-Test: 1` header, so your handler can recognise it and skip any real work;
+- uses sample values (ids starting `…_test_`) that never match your records;
+- isn't retried, doesn't email you if it fails, and never counts toward auto-disabling the endpoint.
+
+Test sends are limited to 10 a minute per account.
 
 ## Retry policy
 
