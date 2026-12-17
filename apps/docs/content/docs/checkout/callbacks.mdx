@@ -16,7 +16,7 @@ const session = await strimz.paymentSessions.create({
 
 Both are optional. If you don't set them, the payer stays on the hosted page: it shows "Payment complete" with the transaction link, or "Payment cancelled. Nothing was charged." Most merchants set them.
 
-These URLs apply to the full-page checkout only. A checkout opened in a popup or embedded with [`@strimz/sdk-react`](/docs/sdks/react) never navigates. It reports the result to your page instead, through `onSuccess`, `onCancel` and `onError`.
+These URLs apply to the full-page checkout only. A checkout opened in a new tab or embedded with [`@strimz/sdk-react`](/docs/sdks/react) never navigates. It reports the result to your page instead, through `onSuccess`, `onCancel` and `onError`.
 
 ## Placeholders
 

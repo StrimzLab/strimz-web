@@ -64,7 +64,7 @@ export function Checkout({ session }: { session: { id: string } }) {
 }
 ```
 
-The button opens Strimz hosted checkout for the session, in a popup by
+The button opens Strimz hosted checkout for the session, in a new tab by
 default or as a full-page redirect with `mode="redirect"`. The hosted
 checkout uses Reown AppKit to connect a wallet. It then prompts the
 customer for two typed-data signatures. The first is an
@@ -107,11 +107,11 @@ Renders the hosted checkout inline in an iframe. Useful for cart-style flows whe
 
 ### Checkout results
 
-The popup and the embed report back to your page with `onSuccess(txHash)`, `onCancel()` and `onError(error)`. Neither one navigates, so the session's `successUrl` and `cancelUrl` only apply to the full-page redirect. In the popup, `onCancel` also fires when the payer closes the window.
+The checkout tab and the embed report back to your page with `onSuccess(txHash)`, `onCancel()` and `onError(error)`. Neither one navigates, so the session's `successUrl` and `cancelUrl` only apply to the full-page redirect. In a new tab, `onCancel` also fires when the payer closes the tab.
 
 `error` is a `StrimzCheckoutError` with `code` (`load_failed`, `merchant_not_ready` or `payment_reverted`), `sessionId` and `message`. A failure the payer can retry stays inside the checkout and is not reported.
 
-Your page only accepts a message from the checkout origin, from its own popup or iframe, and for the session it opened. These callbacks need version 0.3.0 or later; earlier versions never receive a result.
+Your page only accepts a message from the checkout origin, from its own checkout tab or iframe, and for the session it opened. These callbacks need version 0.3.0 or later; earlier versions never receive a result.
 
 ## Subscription plans
 
@@ -148,13 +148,13 @@ The embed takes the same `height` (default `640`), `theme`, `className` and `sty
 - `onSuccess({ subscriptionId, txHash })` fires once Strimz has recorded the subscription.
   The checkout waits up to 30 seconds for that. If it takes longer, `subscriptionId` is `null`
   and the `subscription.created` webhook carries it.
-- `onCancel()` fires when the payer cancels, or closes the popup.
+- `onCancel()` fires when the payer cancels, or closes the checkout tab.
 - `onError(error)` gets a `StrimzSubscriptionError` with `code` (`load_failed`,
   `merchant_not_ready`, `payment_reverted` or `already_subscribed`), `planId` and `message`.
   `already_subscribed` means the connected wallet already has a live subscription to the plan.
 
 As with payments, your page only accepts a message from the checkout origin, from its own
-popup or iframe, and for the plan it opened. Treat `onSuccess` as a UI signal and confirm
+checkout tab or iframe, and for the plan it opened. Treat `onSuccess` as a UI signal and confirm
 with the webhook. These components need version 0.4.0 or later.
 
 ## Hooks
