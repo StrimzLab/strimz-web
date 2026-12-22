@@ -118,7 +118,7 @@ export function PlanRail() {
           grows.
         </p>
 
-        <ol data-rail className="relative mt-14 grid gap-10 md:grid-cols-3 md:gap-0">
+        <ol data-rail className="relative mt-14 grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-0">
           <span
             aria-hidden
             className="bg-border absolute left-3 right-[calc(33.333%-12px)] top-[11px] hidden h-0.5 md:block"
@@ -165,7 +165,7 @@ export function PlanRail() {
           ))}
         </ol>
 
-        <ul data-facts className="mt-16 grid gap-4 md:grid-cols-3">
+        <ul data-facts className="mt-16 grid grid-cols-1 gap-4 md:grid-cols-3">
           {FACTS.map((fact) => (
             <li
               key={fact.title}

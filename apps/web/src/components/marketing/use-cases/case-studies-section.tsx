@@ -12,7 +12,7 @@ export function CaseStudiesSection() {
         >
           What merchants say.
         </h2>
-        <div className="mt-12 grid gap-5 lg:grid-cols-3">
+        <div className="mt-12 grid grid-cols-1 gap-5 lg:grid-cols-3">
           {studies.map((s) => (
             <figure key={s.name} className="border-border bg-card rounded-[22px] border p-7">
               <blockquote className="font-poppins text-foreground text-base leading-relaxed">

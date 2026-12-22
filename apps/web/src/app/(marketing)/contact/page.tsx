@@ -51,7 +51,7 @@ export default function ContactPage() {
       <SectionBoundary name="inbox">
         <section aria-labelledby="inbox-title" className="pb-16 sm:pb-24">
           <div className="mx-auto max-w-[1280px] px-5 sm:px-10">
-            <RiseIn className="border-border bg-card grid gap-10 rounded-[28px] border p-6 sm:p-10 lg:grid-cols-[1fr_1.2fr]">
+            <RiseIn className="border-border bg-card grid grid-cols-1 gap-10 rounded-[28px] border p-6 sm:p-10 lg:grid-cols-[1fr_1.2fr]">
               <div data-rise>
                 <span className="bg-accent/10 text-accent-ink dark:text-brand-text grid size-11 place-items-center rounded-xl">
                   <MkIcon icon={letterIcon} className="size-5" />
@@ -110,7 +110,7 @@ export default function ContactPage() {
 
       <SectionBoundary name="contact form">
         <section aria-labelledby="form-title" className="bg-muted py-16 sm:py-24">
-          <div className="mx-auto grid max-w-[1280px] gap-6 px-5 sm:px-10 lg:grid-cols-[1fr_340px]">
+          <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-6 px-5 sm:px-10 lg:grid-cols-[1fr_340px]">
             <div className="border-border bg-card rounded-[28px] border p-6 sm:p-10">
               <h2
                 id="form-title"

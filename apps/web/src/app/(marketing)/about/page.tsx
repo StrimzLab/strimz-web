@@ -72,7 +72,7 @@ const FACTS = [
 
 function Pillars({ items }: { items: typeof WHY | typeof SAFETY }) {
   return (
-    <RiseIn className="mt-12 grid gap-4 md:grid-cols-3">
+    <RiseIn className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-3">
       {items.map((item) => (
         <article
           key={item.title}

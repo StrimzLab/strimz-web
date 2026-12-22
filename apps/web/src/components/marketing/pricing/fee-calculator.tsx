@@ -97,7 +97,7 @@ export function FeeCalculator({ className }: { className?: string }) {
       ref={scope}
       className={cn('border-border bg-card mx-auto max-w-4xl rounded-[28px] border', className)}
     >
-      <div className="grid gap-10 p-6 sm:p-10 md:grid-cols-[1fr_1.1fr]">
+      <div className="grid grid-cols-1 gap-10 p-6 sm:p-10 md:grid-cols-[1fr_1.1fr]">
         <div>
           <h3 className="font-sora text-foreground text-2xl font-semibold tracking-[-0.03em] sm:text-[28px]">
             What would your first year cost?

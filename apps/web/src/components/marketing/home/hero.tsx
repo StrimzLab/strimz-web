@@ -84,7 +84,7 @@ export function Hero() {
   return (
     <section ref={scope} aria-labelledby="hero-title">
       <div className="relative isolate overflow-hidden">
-        <div className="relative mx-auto grid max-w-[1280px] items-center gap-14 px-5 pb-10 pt-16 sm:px-10 sm:pt-24 lg:min-h-[calc(100svh-96px)] lg:grid-cols-[1.2fr_1fr] lg:gap-10 lg:pb-16 lg:pt-20">
+        <div className="relative mx-auto grid max-w-[1280px] grid-cols-1 items-center gap-14 px-5 pb-10 pt-16 sm:px-10 sm:pt-24 lg:min-h-[calc(100svh-96px)] lg:grid-cols-[1.2fr_1fr] lg:gap-10 lg:pb-16 lg:pt-20">
           <div data-copy>
             <h1
               id="hero-title"

@@ -70,6 +70,8 @@
   border-radius: 4px;
   font-size: 0.875em;
   border: 1px solid rgb(229, 231, 235);
+  /* Long URLs and IDs would otherwise push the page wider than a phone. */
+  overflow-wrap: anywhere;
 }
 
 /* Soft rule above each section */

@@ -36,7 +36,7 @@ export function ProductTour() {
 
   return (
     <section aria-labelledby="tour-title" className="py-20 sm:py-28">
-      <RiseIn className="mx-auto grid max-w-[1280px] gap-12 px-5 sm:px-10 lg:grid-cols-[minmax(0,340px)_minmax(0,1fr)] lg:items-center lg:gap-16">
+      <RiseIn className="mx-auto grid max-w-[1280px] grid-cols-1 gap-12 px-5 sm:px-10 lg:grid-cols-[minmax(0,340px)_minmax(0,1fr)] lg:items-center lg:gap-16">
         <div data-rise>
           <h2
             id="tour-title"

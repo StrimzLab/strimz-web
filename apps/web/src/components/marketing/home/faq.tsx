@@ -18,7 +18,7 @@ export function Faq({
   return (
     <section
       aria-labelledby={id}
-      className="mx-auto grid max-w-[1280px] gap-10 px-5 py-20 sm:px-10 sm:py-28 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16"
+      className="mx-auto grid max-w-[1280px] grid-cols-1 gap-10 px-5 py-20 sm:px-10 sm:py-28 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16"
     >
       <div className="lg:sticky lg:top-28 lg:self-start">
         <h2

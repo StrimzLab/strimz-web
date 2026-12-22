@@ -119,7 +119,7 @@ export function Assurances() {
               </span>
             </span>
           </h2>
-          <ul className="mt-14 grid gap-5 lg:mt-20 lg:grid-cols-3 lg:gap-6">
+          <ul className="mt-14 grid grid-cols-1 gap-5 lg:mt-20 lg:grid-cols-3 lg:gap-6">
             {ITEMS.map((item) => (
               <li
                 key={item.title}

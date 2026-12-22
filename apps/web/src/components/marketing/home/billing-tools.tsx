@@ -200,7 +200,7 @@ export function BillingTools() {
           >
             <div
               data-sheet-inner
-              className="border-border bg-muted relative grid origin-top items-center gap-10 overflow-hidden rounded-[32px] border p-6 sm:p-10 md:min-h-[560px] md:grid-cols-2 lg:gap-16 lg:p-14"
+              className="border-border bg-muted relative grid origin-top grid-cols-1 items-center gap-10 overflow-hidden rounded-[32px] border p-6 sm:p-10 md:min-h-[560px] md:grid-cols-2 lg:gap-16 lg:p-14"
             >
               <span
                 aria-hidden

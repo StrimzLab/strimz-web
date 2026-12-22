@@ -41,7 +41,7 @@ export function ContactForm() {
     formState: { errors, isSubmitting },
     reset,
   } = useForm<FormValues>({
-    resolver: zodResolver(contactFormSchema, { errorMap: contactErrorMap }),
+    resolver: zodResolver(contactFormSchema, { error: contactErrorMap }),
     defaultValues: { topic: 'sales' },
   })
 

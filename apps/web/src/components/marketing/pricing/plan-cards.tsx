@@ -53,7 +53,10 @@ export function PlanCards({
   return (
     <ul
       ref={scope}
-      className={cn('grid gap-4 [perspective:1400px] sm:grid-cols-2 lg:grid-cols-4', className)}
+      className={cn(
+        'grid grid-cols-1 gap-4 [perspective:1400px] sm:grid-cols-2 lg:grid-cols-4',
+        className,
+      )}
     >
       {PRICING_PLANS.map((p) => (
         <li

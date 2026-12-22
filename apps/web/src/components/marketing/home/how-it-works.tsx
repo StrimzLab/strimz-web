@@ -199,7 +199,7 @@ export function HowItWorks() {
     >
       <div
         data-pin
-        className="mx-auto grid max-w-[1280px] gap-12 px-5 py-20 sm:px-10 lg:h-svh lg:grid-cols-[0.9fr_1fr] lg:items-center lg:gap-16 lg:py-0"
+        className="mx-auto grid max-w-[1280px] grid-cols-1 gap-12 px-5 py-20 sm:px-10 lg:h-svh lg:grid-cols-[0.9fr_1fr] lg:items-center lg:gap-16 lg:py-0"
       >
         <div>
           <p className="font-poppins bg-card text-foreground inline-flex items-center gap-2 rounded-full px-3 py-1 text-[13px] font-medium shadow-[0_1px_2px_rgb(5_0_32/0.06)] ring-1 ring-black/5">

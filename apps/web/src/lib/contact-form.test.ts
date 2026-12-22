@@ -9,7 +9,7 @@ const VALID = {
 }
 
 function messages(values: Record<string, unknown>): Record<string, string> {
-  const result = contactFormSchema.safeParse(values, { errorMap: contactErrorMap })
+  const result = contactFormSchema.safeParse(values, { error: contactErrorMap })
   if (result.success) return {}
   return Object.fromEntries(result.error.issues.map((i) => [String(i.path[0]), i.message]))
 }
