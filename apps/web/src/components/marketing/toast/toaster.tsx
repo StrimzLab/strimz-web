@@ -28,7 +28,7 @@ function Toast({ item, onLeave }: { item: ToastItem; onLeave: (id: string) => vo
     <li
       data-toast={item.id}
       role={item.tone === 'error' ? 'alert' : 'status'}
-      className="border-border bg-card group/toast pointer-events-auto absolute bottom-0 right-0 w-full overflow-hidden rounded-2xl border shadow-[0_24px_60px_-24px_rgb(5_0_32/0.45)]"
+      className="border-border bg-card group/toast pointer-events-auto absolute right-0 bottom-0 w-full overflow-hidden rounded-2xl border shadow-[0_24px_60px_-24px_rgb(5_0_32/0.45)]"
     >
       <div className="flex items-start gap-3 p-4 pr-11">
         <MkIcon icon={tone.icon} className={cn('mt-0.5 size-5 shrink-0', tone.colour)} />
@@ -45,7 +45,7 @@ function Toast({ item, onLeave }: { item: ToastItem; onLeave: (id: string) => vo
         type="button"
         aria-label="Dismiss"
         onClick={() => onLeave(item.id)}
-        className="text-muted-foreground hover:text-foreground focus-visible:ring-accent absolute right-2.5 top-2.5 grid size-8 place-items-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2"
+        className="text-muted-foreground hover:text-foreground focus-visible:ring-accent absolute top-2.5 right-2.5 grid size-8 place-items-center rounded-full transition-colors focus-visible:ring-2 focus-visible:outline-none"
       >
         <MkIcon icon={closeIcon} className="size-5" />
       </button>
@@ -122,7 +122,7 @@ export function Toaster() {
   return (
     <section
       aria-label="Notifications"
-      className="pointer-events-none fixed inset-x-3 bottom-20 z-[60] sm:inset-x-auto sm:bottom-24 sm:right-6 sm:w-[380px]"
+      className="pointer-events-none fixed inset-x-3 bottom-20 z-[60] sm:inset-x-auto sm:right-6 sm:bottom-24 sm:w-[380px]"
     >
       <ol
         ref={listRef}

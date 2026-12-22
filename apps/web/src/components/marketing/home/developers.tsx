@@ -98,7 +98,7 @@ export function Developers() {
           <h2
             id="dev-title"
             data-dev-item
-            className="font-sora text-foreground mt-5 text-balance text-[34px] font-semibold leading-[1.04] tracking-[-0.04em] sm:text-[48px] lg:text-[52px]"
+            className="font-sora text-foreground mt-5 text-[34px] leading-[1.04] font-semibold tracking-[-0.04em] text-balance sm:text-[48px] lg:text-[52px]"
           >
             One API. Three ways in.
           </h2>
@@ -114,7 +114,7 @@ export function Developers() {
               <li key={l.href}>
                 <SiteLink
                   href={l.href}
-                  className="font-poppins border-border text-foreground hover:border-accent focus-visible:ring-accent/50 inline-flex h-9 items-center rounded-full border px-4 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2"
+                  className="font-poppins border-border text-foreground hover:border-accent focus-visible:ring-accent/50 inline-flex h-9 items-center rounded-full border px-4 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
                 >
                   {l.label}
                 </SiteLink>
@@ -161,7 +161,7 @@ export function Developers() {
                 <CopyButton
                   text={s.code}
                   label={`The ${s.file} example`}
-                  className="absolute right-3 top-3 text-white/60 hover:bg-white/10 hover:text-white"
+                  className="absolute top-3 right-3 text-white/60 hover:bg-white/10 hover:text-white"
                 />
                 <CodeBlock code={s.code} language={s.language} tone="dark" />
               </TabsContent>

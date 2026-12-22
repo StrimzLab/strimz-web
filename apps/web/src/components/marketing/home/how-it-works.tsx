@@ -208,7 +208,7 @@ export function HowItWorks() {
           </p>
           <h2
             id="how-title"
-            className="font-sora text-foreground mt-5 text-[34px] font-semibold leading-[1.04] tracking-[-0.04em] sm:text-[48px] lg:text-[56px]"
+            className="font-sora text-foreground mt-5 text-[34px] leading-[1.04] font-semibold tracking-[-0.04em] sm:text-[48px] lg:text-[56px]"
           >
             From link to paid, in seconds.
           </h2>
@@ -216,12 +216,12 @@ export function HowItWorks() {
           <ol className="relative mt-8 space-y-1.5">
             <span
               aria-hidden
-              className="bg-border absolute bottom-6 left-[27px] top-6 hidden w-px lg:block"
+              className="bg-border absolute top-6 bottom-6 left-[27px] hidden w-px lg:block"
             />
             <span
               aria-hidden
               data-rail
-              className="bg-accent absolute bottom-6 left-[27px] top-6 hidden w-px origin-top lg:block"
+              className="bg-accent absolute top-6 bottom-6 left-[27px] hidden w-px origin-top lg:block"
             />
             {STEPS.map((step, i) => (
               <li

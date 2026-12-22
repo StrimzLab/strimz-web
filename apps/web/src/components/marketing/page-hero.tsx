@@ -12,7 +12,7 @@ export function PageHero({
   id: string
 }) {
   return (
-    <section aria-labelledby={id} className="pb-14 pt-16 sm:pt-24">
+    <section aria-labelledby={id} className="pt-16 pb-14 sm:pt-24">
       <div className="mx-auto max-w-[1280px] px-5 sm:px-10">
         <p
           data-intro
@@ -25,7 +25,7 @@ export function PageHero({
         </p>
         <h1
           id={id}
-          className="font-sora text-foreground mt-5 max-w-4xl text-[40px] font-semibold leading-[1.02] tracking-[-0.045em] sm:text-[60px] lg:text-[72px]"
+          className="font-sora text-foreground mt-5 max-w-4xl text-[40px] leading-[1.02] font-semibold tracking-[-0.045em] sm:text-[60px] lg:text-[72px]"
         >
           <span className="sr-only">{lines.join(' ')}</span>
           {lines.map((line) => (

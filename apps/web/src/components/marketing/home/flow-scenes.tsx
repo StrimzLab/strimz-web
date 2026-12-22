@@ -69,7 +69,7 @@ export function CreateScene() {
             <span className="bg-accent relative h-5 w-9 rounded-full">
               <span
                 data-toggle-knob
-                className="bg-ink-foreground absolute right-0.5 top-0.5 size-4 rounded-full shadow"
+                className="bg-ink-foreground absolute top-0.5 right-0.5 size-4 rounded-full shadow"
               />
             </span>
           </div>
@@ -148,7 +148,7 @@ export function ShareScene() {
             <li
               key={c.label}
               data-channel
-              className="border-border bg-background font-poppins text-foreground flex h-11 items-center gap-2.5 whitespace-nowrap rounded-xl border px-3 text-[13px] sm:text-sm"
+              className="border-border bg-background font-poppins text-foreground flex h-11 items-center gap-2.5 rounded-xl border px-3 text-[13px] whitespace-nowrap sm:text-sm"
             >
               <MkIcon icon={c.icon} className="text-brand-text size-[18px]" />
               {c.label}
@@ -251,7 +251,7 @@ export function PaidScene() {
       <div className="bg-ink grain relative overflow-hidden rounded-2xl p-5">
         <div
           aria-hidden
-          className="absolute -right-16 -top-16 size-48 rounded-full bg-[radial-gradient(closest-side,rgb(2_199_106/0.35),transparent)]"
+          className="absolute -top-16 -right-16 size-48 rounded-full bg-[radial-gradient(closest-side,rgb(2_199_106/0.35),transparent)]"
         />
         <p className="font-poppins text-ink-muted relative text-xs">Your wallet</p>
         <p className="font-sora relative mt-1 text-[34px] font-semibold tracking-[-0.03em] text-white">
@@ -266,18 +266,18 @@ export function PaidScene() {
         </p>
       </div>
       <ol className="relative space-y-3 pl-6">
-        <span aria-hidden className="bg-border absolute bottom-2 left-[7px] top-2 w-px" />
+        <span aria-hidden className="bg-border absolute top-2 bottom-2 left-[7px] w-px" />
         <span
           aria-hidden
           data-renew-line
-          className="bg-accent absolute left-[7px] top-2 h-[calc(100%-16px)] w-px origin-top"
+          className="bg-accent absolute top-2 left-[7px] h-[calc(100%-16px)] w-px origin-top"
         />
         {RENEWALS.map((r) => (
           <li key={r.date} data-renewal className="relative flex items-center justify-between">
             <span
               aria-hidden
               className={cn(
-                'absolute -left-6 top-1/2 size-[15px] -translate-y-1/2 rounded-full border-2',
+                'absolute top-1/2 -left-6 size-[15px] -translate-y-1/2 rounded-full border-2',
                 r.done ? 'border-accent bg-accent' : 'border-accent bg-background',
               )}
             />

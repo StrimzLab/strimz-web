@@ -64,7 +64,7 @@ export default function ContactPage() {
                 </h2>
                 <a
                   href={`mailto:${SUPPORT_EMAIL}`}
-                  className="text-foreground decoration-accent mt-2 inline-block break-all font-mono text-base underline decoration-2 underline-offset-4 sm:text-lg"
+                  className="text-foreground decoration-accent mt-2 inline-block font-mono text-base break-all underline decoration-2 underline-offset-4 sm:text-lg"
                 >
                   {SUPPORT_EMAIL}
                 </a>
@@ -85,7 +85,7 @@ export default function ContactPage() {
                     <li key={topic.label}>
                       <a
                         href={mailto(topic.subject)}
-                        className="border-border hover:border-accent/50 focus-visible:ring-accent group flex items-start justify-between gap-4 rounded-2xl border p-4 transition-colors focus-visible:outline-none focus-visible:ring-2"
+                        className="border-border hover:border-accent/50 focus-visible:ring-accent group flex items-start justify-between gap-4 rounded-2xl border p-4 transition-colors focus-visible:ring-2 focus-visible:outline-none"
                       >
                         <span>
                           <span className="font-sora text-foreground block text-base font-semibold">

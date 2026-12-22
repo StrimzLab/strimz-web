@@ -24,7 +24,7 @@ export function LegalDoc({
   return (
     <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
       <header className="border-border/40 border-b pb-8">
-        <div className="text-muted-foreground mb-3 text-[11px] font-medium uppercase tracking-widest">
+        <div className="text-muted-foreground mb-3 text-[11px] font-medium tracking-widest uppercase">
           Legal
         </div>
         <h1 className="font-sora text-foreground text-4xl font-semibold tracking-[-0.03em] sm:text-5xl">
@@ -56,7 +56,7 @@ export function LegalDoc({
         <aside className="hidden lg:block">
           <div className="sticky top-24 space-y-6 text-sm">
             <div>
-              <div className="text-muted-foreground mb-3 text-[11px] font-medium uppercase tracking-widest">
+              <div className="text-muted-foreground mb-3 text-[11px] font-medium tracking-widest uppercase">
                 On this page
               </div>
               <ul className="border-border/40 space-y-1.5 border-l pl-3">
@@ -73,7 +73,7 @@ export function LegalDoc({
               </ul>
             </div>
             <div>
-              <div className="text-muted-foreground mb-3 text-[11px] font-medium uppercase tracking-widest">
+              <div className="text-muted-foreground mb-3 text-[11px] font-medium tracking-widest uppercase">
                 Related
               </div>
               <ul className="space-y-1.5">

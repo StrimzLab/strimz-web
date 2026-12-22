@@ -47,7 +47,7 @@ export function BackToTop() {
       data-tone="neutral"
       data-size="sm"
       className={cn(
-        'pop-button fixed bottom-4 right-4 z-50 grid size-11 place-items-center rounded-full sm:bottom-6 sm:right-6 sm:size-12',
+        'pop-button fixed right-4 bottom-4 z-50 grid size-11 place-items-center rounded-full sm:right-6 sm:bottom-6 sm:size-12',
         shown ? 'scale-100 opacity-100' : 'pointer-events-none scale-75 opacity-0',
       )}
     >

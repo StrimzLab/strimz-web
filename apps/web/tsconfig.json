@@ -1,7 +1,6 @@
 {
   "extends": "@strimz/tsconfig/nextjs.json",
   "compilerOptions": {
-    "baseUrl": ".",
     "paths": {
       "@/*": ["./src/*"],
       "@strimz/web-shared/*": ["../../packages/web-shared/src/*"],

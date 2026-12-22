@@ -9,9 +9,7 @@ export interface ToastItem {
 }
 
 export type ToastAction =
-  | { type: 'add'; toast: ToastItem }
-  | { type: 'dismiss'; id: string }
-  | { type: 'clear' }
+  { type: 'add'; toast: ToastItem } | { type: 'dismiss'; id: string } | { type: 'clear' }
 
 export const TOAST_LIMIT = 4
 

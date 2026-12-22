@@ -62,17 +62,17 @@ export function Closing({ startHref = `${siteUrls.dashboard}/signup` }: { startH
       <div className="bg-ink grain relative isolate overflow-hidden rounded-[28px] pt-20 sm:rounded-[36px] sm:pt-28 dark:ring-1 dark:ring-white/10">
         <div
           aria-hidden
-          className="absolute left-1/2 top-full -z-10 size-[900px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(2_199_106/0.25),transparent)]"
+          className="absolute top-full left-1/2 -z-10 size-[900px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(2_199_106/0.25),transparent)]"
         />
         <div className="mx-auto max-w-[900px] px-5 text-center">
           <GooeyTextReveal mode="scroll" start="top 80%" stagger={0.15}>
             <h2
               id="closing-title"
-              className="font-sora text-[38px] font-semibold leading-[1.02] tracking-[-0.045em] text-white sm:text-[60px] lg:text-[76px]"
+              className="font-sora text-[38px] leading-[1.02] font-semibold tracking-[-0.045em] text-white sm:text-[60px] lg:text-[76px]"
             >
               Stop chasing payments.
             </h2>
-            <p className="font-sora text-ink-muted text-[38px] font-semibold leading-[1.02] tracking-[-0.045em] sm:text-[60px] lg:text-[76px]">
+            <p className="font-sora text-ink-muted text-[38px] leading-[1.02] font-semibold tracking-[-0.045em] sm:text-[60px] lg:text-[76px]">
               Get paid in seconds.
             </p>
           </GooeyTextReveal>
@@ -137,7 +137,7 @@ export function Closing({ startHref = `${siteUrls.dashboard}/signup` }: { startH
               </g>
             ))}
           </svg>
-          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
             <span className="relative grid size-[76px] place-items-center sm:size-[96px]">
               <span className="bg-accent/40 absolute inset-0 animate-ping rounded-[26px] motion-reduce:animate-none" />
               <span

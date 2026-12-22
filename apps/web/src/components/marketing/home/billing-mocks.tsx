@@ -39,7 +39,7 @@ export function Pill({
   return (
     <span
       className={cn(
-        'font-poppins shrink-0 whitespace-nowrap rounded-full px-2.5 py-0.5 text-[11px] font-medium',
+        'font-poppins shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-medium whitespace-nowrap',
         tone === 'good' && 'bg-accent/10 text-accent-ink dark:text-brand-text',
         tone === 'warn' && 'bg-warning-surface text-warning',
         tone === 'muted' && 'bg-muted text-muted-foreground',
@@ -58,7 +58,7 @@ export function SubscriptionsMock() {
       <div className="flex items-baseline justify-between">
         <p className="font-sora text-foreground text-2xl font-semibold tracking-[-0.03em]">
           $49.00{' '}
-          <span className="font-poppins text-muted-foreground whitespace-nowrap text-sm font-normal tracking-normal">
+          <span className="font-poppins text-muted-foreground text-sm font-normal tracking-normal whitespace-nowrap">
             USDC a month
           </span>
         </p>
@@ -114,11 +114,11 @@ export function RecoveryMock() {
   return (
     <Window title="Subscription #2026-0412" badge={<Pill tone="good">Active again</Pill>}>
       <ol className="relative space-y-4">
-        <span aria-hidden className="bg-border absolute bottom-3 left-[15px] top-3 w-px" />
+        <span aria-hidden className="bg-border absolute top-3 bottom-3 left-[15px] w-px" />
         <span
           aria-hidden
           data-progress
-          className="bg-accent absolute bottom-3 left-[15px] top-3 w-px origin-top"
+          className="bg-accent absolute top-3 bottom-3 left-[15px] w-px origin-top"
         />
         {RECOVERY.map((r) => (
           <li key={r.title} data-step className="relative flex items-center gap-3">
@@ -147,11 +147,11 @@ export function RefundsMock() {
       <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
         <div className="min-w-0">
           <p className="font-poppins text-muted-foreground text-xs">Partial refund to</p>
-          <p className="font-poppins text-foreground break-all text-sm font-medium">
+          <p className="font-poppins text-foreground text-sm font-medium break-all">
             jordan@northwind.example
           </p>
         </div>
-        <p className="font-sora text-foreground whitespace-nowrap text-xl font-semibold tracking-[-0.02em]">
+        <p className="font-sora text-foreground text-xl font-semibold tracking-[-0.02em] whitespace-nowrap">
           −
           <span data-refund className="tabular-nums">
             20.00
@@ -226,7 +226,7 @@ export function InvoicesMock() {
             <td className="text-foreground pt-3 font-semibold" colSpan={2}>
               Total
             </td>
-            <td className="font-sora text-foreground whitespace-nowrap pt-3 text-right text-base font-semibold tabular-nums">
+            <td className="font-sora text-foreground pt-3 text-right text-base font-semibold whitespace-nowrap tabular-nums">
               1,740.00 EURC
             </td>
           </tr>

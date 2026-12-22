@@ -18,10 +18,7 @@ export type CopyState =
   | { status: 'failed'; reason: string }
 
 export type CopyEvent =
-  | { type: 'start' }
-  | { type: 'done' }
-  | { type: 'fail'; reason: string }
-  | { type: 'reset' }
+  { type: 'start' } | { type: 'done' } | { type: 'fail'; reason: string } | { type: 'reset' }
 
 export function copyReducer(state: CopyState, event: CopyEvent): CopyState {
   switch (event.type) {

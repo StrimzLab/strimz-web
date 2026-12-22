@@ -58,7 +58,7 @@ export function StorefrontMock() {
             className="border-border bg-background flex items-center justify-between gap-3 rounded-xl border px-3 py-2.5"
           >
             <span className="font-poppins text-foreground text-[13px] font-medium">{p.name}</span>
-            <span className="font-poppins text-muted-foreground whitespace-nowrap text-[12px] tabular-nums">
+            <span className="font-poppins text-muted-foreground text-[12px] whitespace-nowrap tabular-nums">
               <span className="text-foreground font-medium">{p.price}</span> {p.note}
             </span>
           </li>
@@ -76,7 +76,7 @@ export function EurcLinkMock() {
           <p className="font-poppins text-muted-foreground text-xs">Billed to</p>
           <p className="font-poppins text-foreground text-sm font-medium">Client in Lisbon</p>
         </div>
-        <p className="font-sora text-foreground whitespace-nowrap text-xl font-semibold tabular-nums">
+        <p className="font-sora text-foreground text-xl font-semibold whitespace-nowrap tabular-nums">
           8,000.00 <span className="text-muted-foreground text-xs font-normal">EURC</span>
         </p>
       </div>

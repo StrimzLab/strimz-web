@@ -23,7 +23,7 @@ export function Faq({
       <div className="lg:sticky lg:top-28 lg:self-start">
         <h2
           id={id}
-          className="font-sora text-foreground text-[34px] font-semibold leading-[1.04] tracking-[-0.04em] sm:text-[48px]"
+          className="font-sora text-foreground text-[34px] leading-[1.04] font-semibold tracking-[-0.04em] sm:text-[48px]"
         >
           {title}
         </h2>
@@ -45,17 +45,17 @@ export function Faq({
             value={f.q}
             className="border-border data-[state=open]:border-l-accent data-[state=open]:bg-muted/60 border-b border-l-4 border-l-transparent transition-colors duration-300"
           >
-            <AccordionTrigger className="font-sora text-foreground group relative py-5 pl-12 pr-4 text-left text-base font-semibold tracking-[-0.01em] hover:no-underline sm:text-lg [&>svg]:hidden">
+            <AccordionTrigger className="font-sora text-foreground group relative py-5 pr-4 pl-12 text-left text-base font-semibold tracking-[-0.01em] hover:no-underline sm:text-lg [&>svg]:hidden">
               <span
                 aria-hidden
-                className="border-border text-muted-foreground group-data-[state=open]:border-accent group-data-[state=open]:bg-accent group-data-[state=open]:text-ink absolute left-3 top-1/2 grid size-6 -translate-y-1/2 place-items-center rounded-full border transition-colors duration-300"
+                className="border-border text-muted-foreground group-data-[state=open]:border-accent group-data-[state=open]:bg-accent group-data-[state=open]:text-ink absolute top-1/2 left-3 grid size-6 -translate-y-1/2 place-items-center rounded-full border transition-colors duration-300"
               >
                 <span className="absolute h-0.5 w-2.5 rounded-full bg-current" />
                 <span className="absolute h-2.5 w-0.5 rounded-full bg-current transition-transform duration-300 group-data-[state=open]:scale-y-0" />
               </span>
               {f.q}
             </AccordionTrigger>
-            <AccordionContent className="font-poppins text-muted-foreground pl-12 pr-6 text-[15px] leading-[1.75]">
+            <AccordionContent className="font-poppins text-muted-foreground pr-6 pl-12 text-[15px] leading-[1.75]">
               {f.a}
             </AccordionContent>
           </AccordionItem>

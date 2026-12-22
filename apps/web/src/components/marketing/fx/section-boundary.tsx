@@ -46,7 +46,7 @@ export class SectionBoundary extends Component<Props, State> {
         <button
           type="button"
           onClick={() => this.setState({ error: null })}
-          className="font-poppins border-border bg-card text-foreground hover:bg-background focus-visible:ring-accent h-11 rounded-xl border px-5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2"
+          className="font-poppins border-border bg-card text-foreground hover:bg-background focus-visible:ring-accent h-11 rounded-xl border px-5 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
         >
           Try again
         </button>

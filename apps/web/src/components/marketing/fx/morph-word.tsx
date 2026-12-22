@@ -28,7 +28,7 @@ export function MorphWord({
         {words.map((word, i) => (
           <span
             key={word}
-            className="morph-word absolute left-0 top-0 whitespace-nowrap"
+            className="morph-word absolute top-0 left-0 whitespace-nowrap"
             style={{
               animationDuration: `${total}s`,
               animationDelay: `${i * interval - total * 0.05}s`,

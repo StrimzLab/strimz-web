@@ -105,7 +105,7 @@ export function MarketingNav() {
     <header className="sticky top-0 z-50 px-2 pt-2 sm:px-3">
       <a
         href="#main"
-        className="bg-foreground text-background sr-only rounded-full px-4 py-2 focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-10"
+        className="bg-foreground text-background sr-only rounded-full px-4 py-2 focus:not-sr-only focus:absolute focus:top-3 focus:left-4 focus:z-10"
       >
         Skip to content
       </a>
@@ -147,7 +147,7 @@ export function MarketingNav() {
           </NavigationMenuList>
           <div
             ref={panelRef}
-            className="absolute left-0 top-full w-full pt-2"
+            className="absolute top-full left-0 w-full pt-2"
             style={PANEL_DEFAULTS}
           >
             <NavigationMenuViewport
@@ -159,7 +159,7 @@ export function MarketingNav() {
         <div className="flex items-center gap-2 sm:gap-3">
           <SiteLink
             href={`${siteUrls.dashboard}/login`}
-            className="font-poppins text-foreground focus-visible:ring-accent hidden whitespace-nowrap rounded-full px-2 text-[15px] font-medium focus-visible:outline-none focus-visible:ring-2 sm:inline"
+            className="font-poppins text-foreground focus-visible:ring-accent hidden rounded-full px-2 text-[15px] font-medium whitespace-nowrap focus-visible:ring-2 focus-visible:outline-none sm:inline"
           >
             Sign in
           </SiteLink>
@@ -176,7 +176,7 @@ export function MarketingNav() {
               <button
                 type="button"
                 aria-label="Open menu"
-                className="text-foreground hover:bg-muted focus-visible:ring-accent flex size-11 items-center justify-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 lg:hidden"
+                className="text-foreground hover:bg-muted focus-visible:ring-accent flex size-11 items-center justify-center rounded-full transition-colors focus-visible:ring-2 focus-visible:outline-none lg:hidden"
               >
                 <MkIcon icon={menuIcon} className="size-6" />
               </button>
@@ -317,7 +317,7 @@ function PanelLink({ item, current }: { item: NavItem; current: boolean }) {
       <SiteLink
         href={item.href}
         aria-current={current ? 'page' : undefined}
-        className="hover:bg-muted focus-visible:bg-muted focus-visible:ring-accent group/item flex gap-3 rounded-[14px] p-3 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2"
+        className="hover:bg-muted focus-visible:bg-muted focus-visible:ring-accent group/item flex gap-3 rounded-[14px] p-3 transition-colors duration-150 focus-visible:ring-2 focus-visible:outline-none"
       >
         <span
           aria-hidden
@@ -348,19 +348,19 @@ function Feature({ item }: { item: NavItem }) {
     <NavigationMenuLink asChild>
       <SiteLink
         href={item.href}
-        className="bg-ink grain focus-visible:ring-accent group/feature relative isolate flex w-[220px] shrink-0 flex-col justify-between overflow-hidden rounded-[16px] p-5 text-white focus-visible:outline-none focus-visible:ring-2 dark:ring-1 dark:ring-white/10"
+        className="bg-ink grain focus-visible:ring-accent group/feature relative isolate flex w-[220px] shrink-0 flex-col justify-between overflow-hidden rounded-[16px] p-5 text-white focus-visible:ring-2 focus-visible:outline-none dark:ring-1 dark:ring-white/10"
       >
         <span
           aria-hidden
-          className="absolute -right-16 -top-16 -z-10 size-48 rounded-full bg-[radial-gradient(closest-side,rgb(2_199_106/0.35),transparent)]"
+          className="absolute -top-16 -right-16 -z-10 size-48 rounded-full bg-[radial-gradient(closest-side,rgb(2_199_106/0.35),transparent)]"
         />
         <ol aria-hidden className="relative space-y-2.5 pl-5">
-          <span className="bg-accent/40 absolute bottom-1.5 left-[5px] top-1.5 w-px" />
+          <span className="bg-accent/40 absolute top-1.5 bottom-1.5 left-[5px] w-px" />
           {STEPS.map((step, i) => (
             <li key={step} className="font-poppins relative text-xs text-white/75">
               <span
                 className={cn(
-                  'absolute -left-5 top-1/2 size-[11px] -translate-y-1/2 rounded-full border-2',
+                  'absolute top-1/2 -left-5 size-[11px] -translate-y-1/2 rounded-full border-2',
                   i === STEPS.length - 1
                     ? 'border-accent bg-accent'
                     : 'border-accent bg-[rgb(5_0_32)]',
@@ -371,7 +371,7 @@ function Feature({ item }: { item: NavItem }) {
           ))}
         </ol>
         <span className="mt-8">
-          <span className="font-sora block text-lg font-semibold leading-tight tracking-[-0.02em]">
+          <span className="font-sora block text-lg leading-tight font-semibold tracking-[-0.02em]">
             {item.label}
           </span>
           <span className="font-poppins mt-2 block text-[13px] leading-snug text-white/70">

@@ -106,7 +106,7 @@ export function Assurances() {
         <div className="mx-auto max-w-[1280px] px-5 py-20 sm:px-10 sm:py-28 lg:py-32">
           <h2
             id="assure-title"
-            className="font-sora max-w-[18ch] text-[34px] font-semibold leading-[1.04] tracking-[-0.04em] text-white sm:text-[48px] lg:text-[60px]"
+            className="font-sora max-w-[18ch] text-[34px] leading-[1.04] font-semibold tracking-[-0.04em] text-white sm:text-[48px] lg:text-[60px]"
           >
             <span className="block overflow-hidden pb-[0.08em]">
               <span data-title-line className="block">
@@ -129,7 +129,7 @@ export function Assurances() {
                 <div className="relative h-[108px] md:row-span-2 md:self-center">
                   <div
                     aria-hidden
-                    className="absolute left-2 top-6 size-24 rounded-full bg-[radial-gradient(closest-side,rgb(2_199_106/0.35),transparent)] blur-md"
+                    className="absolute top-6 left-2 size-24 rounded-full bg-[radial-gradient(closest-side,rgb(2_199_106/0.35),transparent)] blur-md"
                   />
                   <div>
                     <div data-coin className="w-fit">
@@ -141,7 +141,7 @@ export function Assurances() {
                     </div>
                   </div>
                 </div>
-                <h3 className="font-sora mt-8 self-end text-[22px] font-semibold leading-tight tracking-[-0.02em] text-white md:mt-0 lg:mt-8">
+                <h3 className="font-sora mt-8 self-end text-[22px] leading-tight font-semibold tracking-[-0.02em] text-white md:mt-0 lg:mt-8">
                   {item.title}
                 </h3>
                 <p className="font-poppins text-ink-muted mt-3 text-[15px] leading-[1.7]">

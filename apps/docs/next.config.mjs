@@ -8,12 +8,12 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const withMDX = createMDX({
   configPath: path.join(__dirname, 'source.config.ts'),
   outDir: path.join(__dirname, '.source'),
+  macro: { include: ['src/lib/source.ts'] },
 })
 
 /** @type {import('next').NextConfig} */
 const config = {
-  // Fumadocs MDX generates `.source` at the project root, outside `src/`.
-  ...baseNextConfig({ aliases: { '@/.source': path.resolve(__dirname, '.source') } }),
+  ...baseNextConfig(),
   redirects() {
     return Promise.resolve([
       { source: '/', destination: '/docs', permanent: true },

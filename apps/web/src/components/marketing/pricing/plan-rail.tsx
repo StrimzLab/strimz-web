@@ -109,7 +109,7 @@ export function PlanRail() {
       <div className="mx-auto max-w-[1280px] px-5 sm:px-10">
         <h2
           id="rail-title"
-          className="font-sora text-foreground max-w-2xl text-[34px] font-semibold leading-[1.04] tracking-[-0.04em] sm:text-[48px]"
+          className="font-sora text-foreground max-w-2xl text-[34px] leading-[1.04] font-semibold tracking-[-0.04em] sm:text-[48px]"
         >
           How plans move up.
         </h2>
@@ -121,12 +121,12 @@ export function PlanRail() {
         <ol data-rail className="relative mt-14 grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-0">
           <span
             aria-hidden
-            className="bg-border absolute left-3 right-[calc(33.333%-12px)] top-[11px] hidden h-0.5 md:block"
+            className="bg-border absolute top-[11px] right-[calc(33.333%-12px)] left-3 hidden h-0.5 md:block"
           />
           <span
             aria-hidden
             data-rail-fill
-            className="bg-accent absolute left-3 right-[calc(33.333%-12px)] top-[11px] hidden h-0.5 origin-left md:block"
+            className="bg-accent absolute top-[11px] right-[calc(33.333%-12px)] left-3 hidden h-0.5 origin-left md:block"
           />
           {STOPS.map((stop, i) => (
             <li
@@ -138,12 +138,12 @@ export function PlanRail() {
                 <>
                   <span
                     aria-hidden
-                    className="bg-border absolute -bottom-10 left-[11px] top-3 w-0.5 md:hidden"
+                    className="bg-border absolute top-3 -bottom-10 left-[11px] w-0.5 md:hidden"
                   />
                   <span
                     aria-hidden
                     data-seg-fill
-                    className="bg-accent absolute -bottom-10 left-[11px] top-3 w-0.5 origin-top md:hidden"
+                    className="bg-accent absolute top-3 -bottom-10 left-[11px] w-0.5 origin-top md:hidden"
                   />
                 </>
               ) : null}
@@ -156,7 +156,7 @@ export function PlanRail() {
               </span>
               <div className="md:mt-6">
                 <p className="font-poppins text-muted-foreground text-sm">{stop.name}</p>
-                <p className="font-sora text-foreground mt-1 text-[44px] font-semibold tabular-nums leading-none tracking-[-0.04em]">
+                <p className="font-sora text-foreground mt-1 text-[44px] leading-none font-semibold tracking-[-0.04em] tabular-nums">
                   {stop.rate}
                 </p>
                 <p className="font-poppins text-muted-foreground mt-2 text-sm">{stop.from}</p>

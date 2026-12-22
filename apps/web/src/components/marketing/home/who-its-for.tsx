@@ -16,7 +16,7 @@ export function WhoItsFor() {
         <div data-rise className="max-w-[640px]">
           <h2
             id="who-title"
-            className="font-sora text-foreground text-[34px] font-semibold leading-[1.05] tracking-[-0.04em] sm:text-[48px]"
+            className="font-sora text-foreground text-[34px] leading-[1.05] font-semibold tracking-[-0.04em] sm:text-[48px]"
           >
             Who it&apos;s for
           </h2>
@@ -53,7 +53,7 @@ export function WhoItsFor() {
                   className="border-border bg-card mt-0 grid min-w-0 grid-cols-[minmax(0,1fr)] gap-8 rounded-[28px] border p-6 transition-[opacity,transform,visibility] duration-300 ease-out [grid-area:1/1] data-[state=inactive]:invisible data-[state=inactive]:translate-y-2 data-[state=inactive]:opacity-0 motion-reduce:transition-none sm:p-10 lg:grid-cols-2 lg:items-center lg:gap-14"
                 >
                   <div className="min-w-0">
-                    <h3 className="font-sora text-foreground text-2xl font-semibold leading-tight tracking-[-0.03em] sm:text-[30px]">
+                    <h3 className="font-sora text-foreground text-2xl leading-tight font-semibold tracking-[-0.03em] sm:text-[30px]">
                       {u.title}
                     </h3>
                     <dl className="mt-8 space-y-6">
@@ -83,7 +83,7 @@ export function WhoItsFor() {
                       />
                     </Link>
                   </div>
-                  <div className="mx-auto w-full min-w-0 max-w-[460px]">
+                  <div className="mx-auto w-full max-w-[460px] min-w-0">
                     <Mock />
                   </div>
                 </TabsContent>

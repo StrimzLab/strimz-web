@@ -134,7 +134,7 @@ export default function TourScene({
   return (
     <div ref={fit} aria-hidden className="relative aspect-[8/5] w-full select-none">
       <div
-        className="border-border bg-background absolute left-0 top-0 origin-top-left overflow-hidden rounded-[14px] border shadow-[0_40px_80px_-40px_rgb(5_0_32/0.45)]"
+        className="border-border bg-background absolute top-0 left-0 origin-top-left overflow-hidden rounded-[14px] border shadow-[0_40px_80px_-40px_rgb(5_0_32/0.45)]"
         style={{ width: W, height: H, transform: `scale(${scale})`, opacity: built ? 1 : 0 }}
       >
         <div
@@ -155,7 +155,7 @@ export default function TourScene({
           <Toast />
           <span
             data-ripple
-            className="border-accent pointer-events-none absolute left-0 top-0 -ml-5 -mt-5 size-10 rounded-full border-2 opacity-0"
+            className="border-accent pointer-events-none absolute top-0 left-0 -mt-5 -ml-5 size-10 rounded-full border-2 opacity-0"
           />
           <Cursor />
         </div>
@@ -412,7 +412,7 @@ function Sidebar({ active }: { active: string }) {
       <nav className="space-y-5 p-3 pt-4">
         {NAV.map((section) => (
           <div key={section.label}>
-            <div className="font-poppins text-muted-foreground/80 mb-1.5 px-3 text-[9px] font-[600] uppercase tracking-[0.18em]">
+            <div className="font-poppins text-muted-foreground/80 mb-1.5 px-3 text-[9px] font-[600] tracking-[0.18em] uppercase">
               {section.label}
             </div>
             <div className="space-y-0.5">
@@ -577,7 +577,7 @@ function HomePage() {
             <div className="text-muted-foreground text-xs font-medium">{k.label}</div>
             <div
               data-count={k.key}
-              className="font-sora text-foreground mt-2 text-lg font-bold tabular-nums tracking-tight"
+              className="font-sora text-foreground mt-2 text-lg font-bold tracking-tight tabular-nums"
             >
               {k.value}
             </div>
@@ -684,7 +684,7 @@ function NewPlanDialog() {
       <div data-overlay className="absolute inset-0 bg-black/40 opacity-0" />
       <div
         data-dialog
-        className="border-border bg-card font-poppins absolute left-1/2 top-[70px] w-[400px] -translate-x-1/2 rounded-xl border p-6 opacity-0 shadow-2xl"
+        className="border-border bg-card font-poppins absolute top-[70px] left-1/2 w-[400px] -translate-x-1/2 rounded-xl border p-6 opacity-0 shadow-2xl"
       >
         <h4 className="font-sora text-foreground text-lg font-semibold">{L.dialogTitle}</h4>
         <p className="text-muted-foreground mt-1.5 text-[13px] leading-snug">
@@ -719,7 +719,7 @@ function Toast() {
   return (
     <div
       data-toast
-      className="border-border bg-card font-poppins text-foreground absolute bottom-6 right-6 flex items-center gap-2 rounded-lg border px-4 py-3 text-sm opacity-0 shadow-lg"
+      className="border-border bg-card font-poppins text-foreground absolute right-6 bottom-6 flex items-center gap-2 rounded-lg border px-4 py-3 text-sm opacity-0 shadow-lg"
     >
       <Check className="text-brand-text size-4" />
       {L.copied}
@@ -734,7 +734,7 @@ function Cursor() {
       width="22"
       height="22"
       viewBox="0 0 24 24"
-      className="pointer-events-none absolute left-0 top-0 drop-shadow-md"
+      className="pointer-events-none absolute top-0 left-0 drop-shadow-md"
     >
       <path
         d="M4 2.5 19.5 12l-6.6 1.4L9.6 20 4 2.5Z"

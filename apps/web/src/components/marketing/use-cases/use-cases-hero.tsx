@@ -35,7 +35,7 @@ export function UseCasesHero() {
 
   return (
     <>
-      <section aria-labelledby="use-cases-title" className="pb-10 pt-16 sm:pt-24">
+      <section aria-labelledby="use-cases-title" className="pt-16 pb-10 sm:pt-24">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-10">
           <p
             data-intro
@@ -48,7 +48,7 @@ export function UseCasesHero() {
           </p>
           <h1
             id="use-cases-title"
-            className="font-sora text-foreground mt-5 max-w-4xl text-[40px] font-semibold leading-[1.02] tracking-[-0.045em] sm:text-[60px] lg:text-[72px]"
+            className="font-sora text-foreground mt-5 max-w-4xl text-[40px] leading-[1.02] font-semibold tracking-[-0.045em] sm:text-[60px] lg:text-[72px]"
           >
             <span className="sr-only">Built for businesses that bill online.</span>
             <span aria-hidden className="block overflow-hidden pb-[0.06em]">
@@ -85,7 +85,7 @@ export function UseCasesHero() {
                 href={`#${u.id}`}
                 aria-current={active === u.id ? 'true' : undefined}
                 className={cn(
-                  'font-poppins focus-visible:ring-accent inline-flex h-10 items-center rounded-full border px-4 text-sm font-medium transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2',
+                  'font-poppins focus-visible:ring-accent inline-flex h-10 items-center rounded-full border px-4 text-sm font-medium transition-colors duration-300 focus-visible:ring-2 focus-visible:outline-none',
                   active === u.id
                     ? 'border-accent bg-accent text-ink'
                     : 'border-border bg-card text-muted-foreground hover:text-foreground',

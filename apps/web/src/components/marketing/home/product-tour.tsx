@@ -40,7 +40,7 @@ export function ProductTour() {
         <div data-rise>
           <h2
             id="tour-title"
-            className="font-sora text-foreground text-[34px] font-semibold leading-[1.05] tracking-[-0.04em] sm:text-[48px]"
+            className="font-sora text-foreground text-[34px] leading-[1.05] font-semibold tracking-[-0.04em] sm:text-[48px]"
           >
             See it in your dashboard
           </h2>
@@ -84,7 +84,7 @@ export function ProductTour() {
               type="button"
               onClick={() => setReplay((n) => n + 1)}
               disabled={!mounted}
-              className="font-poppins text-foreground border-border hover:bg-muted focus-visible:ring-accent/50 mt-5 inline-flex h-10 items-center gap-2 rounded-full border px-4 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 disabled:opacity-50"
+              className="font-poppins text-foreground border-border hover:bg-muted focus-visible:ring-accent/50 mt-5 inline-flex h-10 items-center gap-2 rounded-full border px-4 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none disabled:opacity-50"
             >
               <MkIcon icon={restartIcon} className="size-4" />
               Replay

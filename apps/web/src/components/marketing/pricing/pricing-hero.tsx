@@ -6,7 +6,7 @@ const rate = (bps: number | null) => `${(bps ?? 0) / 100}%`
 
 export function PricingHero() {
   return (
-    <section aria-labelledby="pricing-page-title" className="pb-14 pt-16 sm:pt-24">
+    <section aria-labelledby="pricing-page-title" className="pt-16 pb-14 sm:pt-24">
       <div className="mx-auto max-w-[1280px] px-5 sm:px-10">
         <p
           data-intro
@@ -19,7 +19,7 @@ export function PricingHero() {
         </p>
         <h1
           id="pricing-page-title"
-          className="font-sora text-foreground mt-5 max-w-4xl text-[40px] font-semibold leading-[1.02] tracking-[-0.045em] sm:text-[60px] lg:text-[72px]"
+          className="font-sora text-foreground mt-5 max-w-4xl text-[40px] leading-[1.02] font-semibold tracking-[-0.045em] sm:text-[60px] lg:text-[72px]"
         >
           <span className="sr-only">Pay only for what you process.</span>
           <span aria-hidden className="block overflow-hidden pb-[0.06em]">

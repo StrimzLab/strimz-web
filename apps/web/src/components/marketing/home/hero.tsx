@@ -84,11 +84,11 @@ export function Hero() {
   return (
     <section ref={scope} aria-labelledby="hero-title">
       <div className="relative isolate overflow-hidden">
-        <div className="relative mx-auto grid max-w-[1280px] grid-cols-1 items-center gap-14 px-5 pb-10 pt-16 sm:px-10 sm:pt-24 lg:min-h-[calc(100svh-96px)] lg:grid-cols-[1.2fr_1fr] lg:gap-10 lg:pb-16 lg:pt-20">
+        <div className="relative mx-auto grid max-w-[1280px] grid-cols-1 items-center gap-14 px-5 pt-16 pb-10 sm:px-10 sm:pt-24 lg:min-h-[calc(100svh-96px)] lg:grid-cols-[1.2fr_1fr] lg:gap-10 lg:pt-20 lg:pb-16">
           <div data-copy>
             <h1
               id="hero-title"
-              className="font-sora text-foreground text-[40px] font-semibold leading-[1.02] tracking-[-0.045em] sm:text-[60px] lg:text-[56px] xl:text-[72px] dark:text-white"
+              className="font-sora text-foreground text-[40px] leading-[1.02] font-semibold tracking-[-0.045em] sm:text-[60px] lg:text-[56px] xl:text-[72px] dark:text-white"
             >
               <span className="sr-only">
                 Stablecoin billing for SaaS teams, marketplaces, creators, agencies and global B2B.

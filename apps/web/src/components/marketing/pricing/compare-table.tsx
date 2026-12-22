@@ -10,7 +10,7 @@ export function CompareTable() {
       <div className="mx-auto max-w-[1280px] px-5 sm:px-10">
         <h2
           id="compare-title"
-          className="font-sora text-foreground text-[34px] font-semibold leading-[1.04] tracking-[-0.04em] sm:text-[48px]"
+          className="font-sora text-foreground text-[34px] leading-[1.04] font-semibold tracking-[-0.04em] sm:text-[48px]"
         >
           Compare every plan.
         </h2>

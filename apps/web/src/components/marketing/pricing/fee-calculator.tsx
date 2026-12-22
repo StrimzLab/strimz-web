@@ -145,7 +145,7 @@ export function FeeCalculator({ className }: { className?: string }) {
           <div className="bg-ink grain relative overflow-hidden rounded-2xl p-6">
             <div
               aria-hidden
-              className="absolute -right-10 -top-10 size-40 rounded-full bg-[radial-gradient(closest-side,rgb(2_199_106/0.4),transparent)]"
+              className="absolute -top-10 -right-10 size-40 rounded-full bg-[radial-gradient(closest-side,rgb(2_199_106/0.4),transparent)]"
             />
             <p className="font-poppins text-ink-muted relative text-sm">You keep</p>
             <p className="font-sora text-accent-soft relative mt-1 text-5xl font-semibold tracking-[-0.04em]">

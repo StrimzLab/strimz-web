@@ -113,7 +113,7 @@ export function MarketingFooter() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label={label}
-                    className="border-border text-muted-foreground hover:border-accent hover:text-foreground focus-visible:ring-accent grid size-10 place-items-center rounded-full border transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2"
+                    className="border-border text-muted-foreground hover:border-accent hover:text-foreground focus-visible:ring-accent grid size-10 place-items-center rounded-full border transition-colors duration-200 focus-visible:ring-2 focus-visible:outline-none"
                   >
                     <Icon className="size-[18px]" />
                   </SiteLink>
@@ -131,13 +131,13 @@ export function MarketingFooter() {
                       <SiteLink
                         href={l.href}
                         {...(l.external ? { target: '_blank', rel: 'noreferrer' } : {})}
-                        className="from-accent to-accent hover:text-foreground focus-visible:ring-accent group inline-flex items-center gap-1 rounded-sm bg-gradient-to-r bg-[length:0%_1.5px] bg-left-bottom bg-no-repeat pb-0.5 transition-[background-size,color] duration-300 hover:bg-[length:100%_1.5px] focus-visible:outline-none focus-visible:ring-2"
+                        className="from-accent to-accent hover:text-foreground focus-visible:ring-accent group inline-flex items-center gap-1 rounded-sm bg-gradient-to-r bg-[length:0%_1.5px] bg-left-bottom bg-no-repeat pb-0.5 transition-[background-size,color] duration-300 hover:bg-[length:100%_1.5px] focus-visible:ring-2 focus-visible:outline-none"
                       >
                         {l.label}
                         {l.external ? (
                           <MkIcon
                             icon={externalIcon}
-                            className="size-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                            className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                           />
                         ) : null}
                       </SiteLink>
@@ -159,7 +159,7 @@ export function MarketingFooter() {
       <div className="relative mx-auto max-w-[1280px] px-5 sm:px-10">
         <p
           data-mark
-          className="font-sora -mb-[0.12em] overflow-hidden pb-[0.12em] text-center text-[26vw] font-semibold leading-[0.82] tracking-[-0.06em] sm:text-[21vw] xl:text-[17rem]"
+          className="font-sora -mb-[0.12em] overflow-hidden pb-[0.12em] text-center text-[26vw] leading-[0.82] font-semibold tracking-[-0.06em] sm:text-[21vw] xl:text-[17rem]"
         >
           <span className="sr-only">{WORDMARK}</span>
           {[...WORDMARK].map((ch, i) => (
@@ -174,7 +174,7 @@ export function MarketingFooter() {
           ))}
         </p>
 
-        <div className="font-poppins text-muted-foreground border-border flex flex-col items-center justify-between gap-4 border-t pb-24 pt-6 text-sm sm:flex-row lg:pb-6">
+        <div className="font-poppins text-muted-foreground border-border flex flex-col items-center justify-between gap-4 border-t pt-6 pb-24 text-sm sm:flex-row lg:pb-6">
           <p>Built by the Strimz team</p>
           <p>© {year} Strimz. All rights reserved.</p>
         </div>

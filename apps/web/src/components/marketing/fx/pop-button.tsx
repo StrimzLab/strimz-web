@@ -31,7 +31,7 @@ export function PopLink({
       data-size={size === 'sm' ? 'sm' : undefined}
       data-on-ink={onInk ? '' : undefined}
       className={cn(
-        'pop-button font-poppins relative inline-flex select-none items-center justify-center gap-2 font-semibold',
+        'pop-button font-poppins relative inline-flex items-center justify-center gap-2 font-semibold select-none',
         SIZES[size],
         className,
       )}

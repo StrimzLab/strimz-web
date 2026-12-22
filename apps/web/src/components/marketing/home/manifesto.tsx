@@ -14,7 +14,7 @@ export function Manifesto() {
         end="bottom 55%"
         stagger={0.25}
         blurAmount={0.45}
-        className="font-sora max-w-[24ch] space-y-6 text-[30px] font-semibold leading-[1.12] tracking-[-0.035em] sm:text-[46px] lg:text-[60px]"
+        className="font-sora max-w-[24ch] space-y-6 text-[30px] leading-[1.12] font-semibold tracking-[-0.035em] sm:text-[46px] lg:text-[60px]"
       >
         <p className="text-muted-foreground">
           One link. One approval. Every renewal charged on schedule, in USDC or EURC.

@@ -179,7 +179,7 @@ export function BillingTools() {
       <div className="mx-auto max-w-[1280px] px-5 sm:px-10">
         <h2
           id="tools-title"
-          className="font-sora text-foreground max-w-[16ch] text-[34px] font-semibold leading-[1.04] tracking-[-0.04em] sm:text-[48px] lg:text-[60px]"
+          className="font-sora text-foreground max-w-[16ch] text-[34px] leading-[1.04] font-semibold tracking-[-0.04em] sm:text-[48px] lg:text-[60px]"
         >
           Everything you need to bill, already built.
         </h2>
@@ -214,7 +214,7 @@ export function BillingTools() {
                 </p>
                 <h3
                   id={`sheet-${s.key}`}
-                  className="font-sora text-foreground mt-5 scroll-mt-28 text-[26px] font-semibold leading-[1.1] tracking-[-0.03em] sm:text-[34px]"
+                  className="font-sora text-foreground mt-5 scroll-mt-28 text-[26px] leading-[1.1] font-semibold tracking-[-0.03em] sm:text-[34px]"
                 >
                   {s.title}
                 </h3>

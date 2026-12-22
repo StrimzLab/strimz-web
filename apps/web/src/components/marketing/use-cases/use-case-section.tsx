@@ -66,7 +66,7 @@ export function UseCaseSection({ useCase, flip }: { useCase: UseCase; flip: bool
           </p>
           <h2
             id={`${useCase.id}-title`}
-            className="font-sora text-foreground mt-4 text-[30px] font-semibold leading-[1.08] tracking-[-0.035em] sm:text-[40px]"
+            className="font-sora text-foreground mt-4 text-[30px] leading-[1.08] font-semibold tracking-[-0.035em] sm:text-[40px]"
           >
             {useCase.title}
           </h2>

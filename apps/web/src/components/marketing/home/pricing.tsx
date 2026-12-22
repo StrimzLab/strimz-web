@@ -13,7 +13,7 @@ export function Pricing() {
         <div className="max-w-2xl">
           <h2
             id="pricing-title"
-            className="font-sora text-foreground text-[34px] font-semibold leading-[1.04] tracking-[-0.04em] sm:text-[48px] lg:text-[60px]"
+            className="font-sora text-foreground text-[34px] leading-[1.04] font-semibold tracking-[-0.04em] sm:text-[48px] lg:text-[60px]"
           >
             Pricing that gets cheaper as you grow.
           </h2>

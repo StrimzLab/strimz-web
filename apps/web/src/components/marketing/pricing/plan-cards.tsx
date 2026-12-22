@@ -81,7 +81,7 @@ export function PlanCards({
               </span>
             ) : null}
           </div>
-          <p className="font-sora text-foreground mt-4 text-[44px] font-semibold leading-none tracking-[-0.04em]">
+          <p className="font-sora text-foreground mt-4 text-[44px] leading-none font-semibold tracking-[-0.04em]">
             {p.price}
           </p>
           <p className="font-poppins text-muted-foreground mt-2 text-xs">

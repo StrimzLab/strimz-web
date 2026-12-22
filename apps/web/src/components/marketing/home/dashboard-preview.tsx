@@ -206,7 +206,7 @@ function SubscriptionScene({
             className="border-border bg-muted rounded-[10px] border p-3.5 sm:p-4"
           >
             <div className="flex items-center justify-between">
-              <span className="font-poppins text-muted-foreground text-[10px] font-[600] uppercase tracking-wider sm:text-[11px]">
+              <span className="font-poppins text-muted-foreground text-[10px] font-[600] tracking-wider uppercase sm:text-[11px]">
                 Last 7 charges
               </span>
               {step >= 11 ? (
@@ -573,7 +573,7 @@ function RecoveryScene({ reducedMotion }: { reducedMotion: boolean }) {
             transition={{ duration: 0.35 }}
             className="border-border bg-muted rounded-[10px] border p-3.5 sm:p-4"
           >
-            <div className="font-poppins text-muted-foreground text-[10px] font-[600] uppercase tracking-wider sm:text-[11px]">
+            <div className="font-poppins text-muted-foreground text-[10px] font-[600] tracking-wider uppercase sm:text-[11px]">
               Recovery timeline
             </div>
             <div className="mt-3 space-y-2">
