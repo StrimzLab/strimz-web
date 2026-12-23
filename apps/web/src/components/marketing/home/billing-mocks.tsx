@@ -54,14 +54,16 @@ const MONTHS = ['Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct'] as const
 
 export function SubscriptionsMock() {
   return (
-    <Window title="Pro plan" badge={<Pill tone="good">12 active</Pill>}>
-      <div className="flex items-baseline justify-between">
-        <p className="font-sora text-foreground text-2xl font-semibold tracking-[-0.03em]">
-          $49.00{' '}
-          <span className="font-poppins text-muted-foreground text-sm font-normal tracking-normal whitespace-nowrap">
-            USDC a month
-          </span>
-        </p>
+    <Window title="Your Pro plan" badge={<Pill tone="good">12 active</Pill>}>
+      <div className="flex flex-wrap items-end justify-between gap-x-3 gap-y-1">
+        <div>
+          <p className="font-sora text-foreground text-2xl font-semibold tracking-[-0.03em]">
+            $49.00
+          </p>
+          <p className="font-poppins text-muted-foreground text-sm">
+            USDC a month from each customer
+          </p>
+        </div>
         <p className="font-poppins text-muted-foreground text-xs">Next charge in 2 days</p>
       </div>
       <div className="mt-5 grid grid-cols-7 gap-1.5">
@@ -82,7 +84,8 @@ export function SubscriptionsMock() {
         ))}
       </div>
       <p className="font-poppins text-muted-foreground mt-4 text-xs">
-        Approved once in April and charged every month since, without asking again.
+        Your customer approved once in April. Strimz has charged them every month since, without
+        asking again.
       </p>
     </Window>
   )
